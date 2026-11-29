@@ -11,7 +11,7 @@ import org.springframework.http.ResponseCookie;
 import org.springframework.stereotype.Component;
 
 /**
- * The admin refresh token cookie: HttpOnly, SameSite=Strict, sent only to /api/admin/auth.
+ * The admin refresh token cookie: HttpOnly, SameSite (Strict by default), sent only to /api/admin/auth.
  */
 @Component
 public class AdminRefreshCookieHelper {
@@ -37,7 +37,7 @@ public class AdminRefreshCookieHelper {
 		return ResponseCookie.from(AdminConstants.REFRESH_COOKIE_NAME, value)
 			.httpOnly(true)
 			.secure(this.properties.refreshCookieSecure())
-			.sameSite(AdminConstants.REFRESH_COOKIE_SAME_SITE)
+			.sameSite(this.properties.refreshCookieSameSite())
 			.path(AdminConstants.REFRESH_COOKIE_PATH);
 	}
 

@@ -12,8 +12,8 @@ import org.springframework.stereotype.Component;
 
 /**
  * The customer refresh token cookie, shared by every feature that opens or ends a customer session (login,
- * support sessions). HttpOnly keeps it away from JavaScript, SameSite=Strict keeps other sites from sending
- * it, and the path limits it to the auth endpoints.
+ * support sessions). HttpOnly keeps it away from JavaScript, SameSite (Strict by default) keeps other sites from
+ * sending it, and the path limits it to the auth endpoints.
  */
 @Component
 public class RefreshCookieHelper {
@@ -39,7 +39,7 @@ public class RefreshCookieHelper {
 		return ResponseCookie.from(AppConstants.REFRESH_COOKIE_NAME, value)
 			.httpOnly(true)
 			.secure(this.properties.refreshCookie().secure())
-			.sameSite(AppConstants.REFRESH_COOKIE_SAME_SITE)
+			.sameSite(this.properties.refreshCookie().sameSite())
 			.path(AppConstants.REFRESH_COOKIE_PATH);
 	}
 

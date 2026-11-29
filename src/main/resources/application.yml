@@ -47,6 +47,7 @@ projecty:
     allowed-origins: http://localhost:4200, http://localhost:4300
   refresh-cookie:
     secure: false # true outside local development (requires HTTPS)
+    same-site: Strict # None only when the Angular app is on another site than the API (needs secure: true)
   mail:
     from: "ProjectY <no-reply@projecty.local>"
   token:
@@ -70,6 +71,7 @@ projecty:
     idle-timeout: 1h
     absolute-timeout: 12h
     refresh-cookie-secure: false # true outside local development (requires HTTPS)
+    refresh-cookie-same-site: Strict # None only when the admin console is on another site than the API (needs refresh-cookie-secure: true)
     lockout-max-attempts: 5
     lockout-window: 15m
     lockout-duration: 15m
