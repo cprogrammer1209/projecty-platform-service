@@ -12,6 +12,12 @@ public final class OutboxEventConstants {
 
 	public static final String AGGREGATE_MEMBER = "MEMBER";
 
+	public static final String AGGREGATE_API_KEY = "APIKEY";
+
+	public static final String EVENT_API_KEY_CREATED = "ApiKeyCreated";
+
+	public static final String EVENT_API_KEY_REVOKED = "ApiKeyRevoked";
+
 	public static final String EVENT_PORTAL_CREATED = "PortalCreated";
 
 	public static final String EVENT_PORTAL_SETTINGS_CHANGED = "PortalSettingsChanged";

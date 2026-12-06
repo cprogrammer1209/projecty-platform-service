@@ -41,6 +41,8 @@ public final class PermissionConstants {
 
 	public static final String AUTOMATION_EXECUTE = "AUTOMATION_EXECUTE";
 
+	public static final String API_KEYS_MANAGE = "API_KEYS_MANAGE";
+
 	private PermissionConstants() {
 	}
 

@@ -41,22 +41,33 @@ public class PortalContextFilter extends OncePerRequestFilter {
 			throws ServletException, IOException {
 		String header = request.getHeader(AppConstants.HEADER_PORTAL_ID);
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-		if (header == null || header.isBlank() || !(authentication != null && authentication.getPrincipal() instanceof Jwt jwt)) {
+		if (!(authentication != null && authentication.getPrincipal() instanceof Jwt jwt)) {
 			chain.doFilter(request, response);
 			return;
 		}
-		UUID portalId;
-		try {
-			portalId = UUID.fromString(header.strip());
-		}
-		catch (IllegalArgumentException ex) {
-			this.errorWriter.write(response, HttpServletResponse.SC_BAD_REQUEST, AppConstants.ERROR_PORTAL_REQUIRED,
-					AppConstants.MESSAGE_PORTAL_ID_INVALID);
+		boolean apiKey = jwt.getClaimAsString(AppConstants.CLAIM_API_KEY_ID) != null;
+		if (!apiKey && (header == null || header.isBlank())) {
+			chain.doFilter(request, response);
 			return;
 		}
 		List<String> portals = jwt.getClaimAsStringList(AppConstants.CLAIM_PORTALS);
+		UUID portalId;
+		if (apiKey && (header == null || header.isBlank())) {
+			// An API key belongs to one portal, so the header is optional for it.
+			portalId = UUID.fromString(portals.get(0));
+		}
+		else {
+			try {
+				portalId = UUID.fromString(header.strip());
+			}
+			catch (IllegalArgumentException ex) {
+				this.errorWriter.write(response, HttpServletResponse.SC_BAD_REQUEST,
+						AppConstants.ERROR_PORTAL_REQUIRED, AppConstants.MESSAGE_PORTAL_ID_INVALID);
+				return;
+			}
+		}
 		// The token says which portals the user had when it was issued; membership is re-checked live so a
-		// deactivation takes effect at once (USR-BR-09).
+		// deactivation takes effect at once (USR-BR-09). For an API key this is the member who created it.
 		if (portals == null || !portals.contains(portalId.toString())
 				|| !this.portalAccessService.isActiveMember(portalId, UUID.fromString(jwt.getSubject()))) {
 			this.errorWriter.write(response, HttpServletResponse.SC_FORBIDDEN, AppConstants.ERROR_PORTAL_ACCESS_DENIED,

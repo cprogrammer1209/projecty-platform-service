@@ -1,3 +1,8 @@
+springdoc:
+  api-docs:
+    # The public API docs: /api/docs/public (inside /api, so the gateway already routes it).
+    path: /api/docs
+
 spring:
   application:
     name: platform-service
@@ -112,3 +117,4 @@ projecty:
       - projecty.portal
       - projecty.member
       - projecty.invitation
+      - projecty.apikey

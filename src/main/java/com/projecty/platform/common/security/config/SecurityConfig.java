@@ -2,10 +2,12 @@ package com.projecty.platform.common.security.config;
 
 import com.projecty.platform.common.config.AppProperties;
 import com.projecty.platform.common.constants.AppConstants;
+import com.projecty.platform.common.security.filter.ApiKeyAuthenticationFilter;
 import com.projecty.platform.common.security.filter.PortalContextFilter;
 import com.projecty.platform.common.security.handler.RestAccessDeniedHandler;
 import com.projecty.platform.common.security.handler.RestAuthenticationEntryPoint;
 import com.projecty.platform.common.security.handler.SecurityErrorWriter;
+import com.projecty.platform.common.service.ApiKeyAccessService;
 import com.projecty.platform.common.service.PortalAccessService;
 
 import org.springframework.context.annotation.Bean;
@@ -16,6 +18,8 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.server.resource.web.BearerTokenResolver;
+import org.springframework.security.oauth2.server.resource.web.DefaultBearerTokenResolver;
 import org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
@@ -39,7 +43,7 @@ public class SecurityConfig {
 	@Bean
 	public SecurityFilterChain apiSecurity(HttpSecurity http, RestAuthenticationEntryPoint authenticationEntryPoint,
 			RestAccessDeniedHandler accessDeniedHandler, SecurityErrorWriter errorWriter,
-			PortalAccessService portalAccessService) throws Exception {
+			PortalAccessService portalAccessService, ApiKeyAccessService apiKeyAccessService) throws Exception {
 		return http.csrf((csrf) -> csrf.disable())
 			.cors(Customizer.withDefaults())
 			.sessionManagement((session) -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -48,7 +52,7 @@ public class SecurityConfig {
 						"/api/admin/auth/logout")
 				.permitAll()
 				.requestMatchers(HttpMethod.GET, "/.well-known/jwks.json", "/actuator/health/**", "/v3/api-docs/**",
-						"/swagger-ui/**", "/swagger-ui.html")
+						"/swagger-ui/**", "/swagger-ui.html", "/api/docs/public")
 				.permitAll()
 				.requestMatchers("/api/admin/**")
 				.hasRole(AppConstants.ROLE_PLATFORM_ADMIN)
@@ -57,12 +61,20 @@ public class SecurityConfig {
 				.anyRequest()
 				.authenticated())
 			.oauth2ResourceServer((oauth2) -> oauth2.jwt(Customizer.withDefaults())
+				// API keys are handled by ApiKeyAuthenticationFilter; the JWT decoder must not see them.
+				.bearerTokenResolver(bearerTokenResolver())
 				.authenticationEntryPoint(authenticationEntryPoint)
 				.accessDeniedHandler(accessDeniedHandler))
 			.exceptionHandling((exceptions) -> exceptions.authenticationEntryPoint(authenticationEntryPoint)
 				.accessDeniedHandler(accessDeniedHandler))
+			.addFilterBefore(new ApiKeyAuthenticationFilter(apiKeyAccessService, errorWriter), BearerTokenAuthenticationFilter.class)
 			.addFilterAfter(new PortalContextFilter(errorWriter, portalAccessService), BearerTokenAuthenticationFilter.class)
 			.build();
+	}
+
+	private BearerTokenResolver bearerTokenResolver() {
+		DefaultBearerTokenResolver resolver = new DefaultBearerTokenResolver();
+		return (request) -> ApiKeyAuthenticationFilter.secretOf(request) != null ? null : resolver.resolve(request);
 	}
 
 	@Bean

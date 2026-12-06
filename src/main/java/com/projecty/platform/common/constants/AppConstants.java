@@ -42,6 +42,26 @@ public final class AppConstants {
 	public static final String CLAIM_NAME = "name";
 
 	/**
+	 * Start of every API key secret, so the security filter can tell a key from a JWT.
+	 */
+	public static final String API_KEY_PREFIX = "pyk_";
+
+	public static final String BEARER_PREFIX = "Bearer ";
+
+	/**
+	 * Claims of the token an API key is turned into for the request: the key's id and its permissions.
+	 */
+	public static final String CLAIM_API_KEY_ID = "api_key_id";
+
+	public static final String CLAIM_API_KEY_SCOPES = "scp";
+
+	public static final String ERROR_API_KEY_ENDPOINT_NOT_ALLOWED = "API_KEY_ENDPOINT_NOT_ALLOWED";
+
+	public static final String MESSAGE_API_KEY_INVALID = "The API key is invalid, expired or revoked.";
+
+	public static final String MESSAGE_API_KEY_ENDPOINT_NOT_ALLOWED = "API keys can't call this endpoint.";
+
+	/**
 	 * Request attribute holding the verified portal id (set by PortalContextFilter).
 	 */
 	public static final String REQUEST_ATTRIBUTE_PORTAL_ID = "projecty.portalId";

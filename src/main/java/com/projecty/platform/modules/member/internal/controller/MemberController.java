@@ -3,10 +3,12 @@ package com.projecty.platform.modules.member.internal.controller;
 import java.util.List;
 import java.util.UUID;
 
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 
 import com.projecty.platform.common.constants.AppConstants;
 import com.projecty.platform.common.dto.AppResponse;
+import com.projecty.platform.common.security.annotation.PublicApi;
 import com.projecty.platform.common.security.annotation.RequirePermission;
 import com.projecty.platform.modules.member.internal.dto.MemberProfileUpdateDTO;
 import com.projecty.platform.modules.member.internal.dto.MemberResponseDTO;
@@ -47,6 +49,9 @@ public class MemberController {
 	}
 
 	@GetMapping("/members")
+	@PublicApi
+	@Operation(summary = "List members", tags = "Members",
+			description = "The people in the portal with their profile and status.")
 	@RequirePermission(PermissionConstants.USERS_VIEW)
 	public AppResponse<List<MemberResponseDTO>> members() {
 		return AppResponse.ok(this.memberService.listMembers());

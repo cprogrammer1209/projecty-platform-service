@@ -49,6 +49,10 @@ public final class AuditEventConstants {
 
 	public static final String ACTION_USER_REACTIVATED = "USER_REACTIVATED";
 
+	public static final String ACTION_API_KEY_CREATED = "API_KEY_CREATED";
+
+	public static final String ACTION_API_KEY_REVOKED = "API_KEY_REVOKED";
+
 	private AuditEventConstants() {
 	}
 
