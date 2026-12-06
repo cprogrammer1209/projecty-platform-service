@@ -35,6 +35,12 @@ public final class PermissionConstants {
 
 	public static final String TASKS_DELETE = "TASKS_DELETE";
 
+	public static final String AUTOMATION_VIEW = "AUTOMATION_VIEW";
+
+	public static final String AUTOMATION_MANAGE = "AUTOMATION_MANAGE";
+
+	public static final String AUTOMATION_EXECUTE = "AUTOMATION_EXECUTE";
+
 	private PermissionConstants() {
 	}
 
