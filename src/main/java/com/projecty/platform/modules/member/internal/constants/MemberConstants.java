@@ -18,7 +18,7 @@ public final class MemberConstants {
 
 	/**
 	 * The system profiles every portal gets (same as Flyway V5). Permissions are fixed until custom profiles
-	 * (V1). The PROJECTS_* permissions are enforced by the Work service (Flyway V8 added them to existing portals; V9 added CUSTOM_FIELDS_*, V10 added TASKS_*). The AUTOMATION_* permissions are enforced by the Automation service (V11). API_KEYS_MANAGE (Admin only) is enforced here (V12).
+	 * (V1). The PROJECTS_* permissions are enforced by the Work service (Flyway V8 added them to existing portals; V9 added CUSTOM_FIELDS_*, V10 added TASKS_*). The AUTOMATION_* permissions are enforced by the Automation service (V11). API_KEYS_MANAGE (Admin only) is enforced here (V12). NOTIFICATION_MANAGE (Admin only: portal email settings) is enforced by the Notification service (V13).
 	 */
 	public static final List<ProfileDefinition> SYSTEM_PROFILES = List.of(
 			new ProfileDefinition(PROFILE_ADMIN, "Admin", "Everything, including portal settings and users.",
@@ -30,7 +30,7 @@ public final class MemberConstants {
 							PermissionConstants.TASKS_VIEW, PermissionConstants.TASKS_CREATE, PermissionConstants.TASKS_EDIT,
 							PermissionConstants.TASKS_DELETE, PermissionConstants.AUTOMATION_VIEW,
 							PermissionConstants.AUTOMATION_MANAGE, PermissionConstants.AUTOMATION_EXECUTE,
-							PermissionConstants.API_KEYS_MANAGE)),
+							PermissionConstants.API_KEYS_MANAGE, PermissionConstants.NOTIFICATION_MANAGE)),
 			new ProfileDefinition(PROFILE_MANAGER, "Manager", "Runs projects. Sees the people in the portal.",
 					Set.of(PermissionConstants.USERS_VIEW, PermissionConstants.PROJECTS_VIEW,
 							PermissionConstants.PROJECTS_CREATE, PermissionConstants.PROJECTS_EDIT,
