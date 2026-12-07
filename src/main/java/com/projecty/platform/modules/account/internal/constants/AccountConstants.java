@@ -74,8 +74,6 @@ public final class AccountConstants {
 
 	public static final String DETAIL_LOCKED_UNTIL = "lockedUntil";
 
-	public static final String EMAIL_SIGNATURE = "— ProjectY";
-
 	public static final String EMAIL_VERIFY_SUBJECT = "Verify your email for ProjectY";
 
 	public static final String EMAIL_VERIFY_INTRO = "Confirm your email address to finish creating your ProjectY account.";

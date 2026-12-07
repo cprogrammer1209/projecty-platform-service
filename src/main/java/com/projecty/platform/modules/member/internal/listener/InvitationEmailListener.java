@@ -13,7 +13,6 @@ import org.slf4j.LoggerFactory;
 
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionalEventListener;
-import org.springframework.web.util.HtmlUtils;
 
 /**
  * Emails the invitation link once the invitation is committed. A mail failure is logged; the admin can
@@ -40,20 +39,9 @@ public class InvitationEmailListener {
 		String subject = MemberConstants.EMAIL_INVITE_SUBJECT.formatted(event.portalName());
 		String intro = MemberConstants.EMAIL_INVITE_INTRO.formatted(event.inviterName(), event.portalName(),
 				event.profileName());
-		String text = "Hi,\n\n" + intro + "\n\n" + MemberConstants.EMAIL_INVITE_ACTION + ": " + link + "\n\n"
-				+ MemberConstants.EMAIL_INVITE_FOOTER + "\n\n" + MemberConstants.EMAIL_SIGNATURE + "\n";
-		String safeLink = HtmlUtils.htmlEscape(link);
-		String html = """
-				<p>Hi,</p>
-				<p>%s</p>
-				<p><a href="%s" style="display:inline-block;padding:10px 18px;background:#2563eb;color:#fff;\
-				border-radius:6px;text-decoration:none">%s</a></p>
-				<p style="color:#666;font-size:13px">%s<br>Or paste this link into your browser: %s</p>
-				<p>%s</p>
-				""".formatted(HtmlUtils.htmlEscape(intro), safeLink, MemberConstants.EMAIL_INVITE_ACTION,
-				MemberConstants.EMAIL_INVITE_FOOTER, safeLink, MemberConstants.EMAIL_SIGNATURE);
 		try {
-			this.mailService.send(new EmailMessageDTO(event.email(), subject, text, html));
+			this.mailService.send(new EmailMessageDTO(event.email(), subject,
+					intro + " " + MemberConstants.EMAIL_INVITE_FOOTER, MemberConstants.EMAIL_INVITE_ACTION, link));
 		}
 		catch (RuntimeException ex) {
 			logger.warn("Could not send the invitation email to {}", event.email(), ex);

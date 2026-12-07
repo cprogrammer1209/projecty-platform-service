@@ -96,8 +96,6 @@ public final class MemberConstants {
 
 	public static final String EMAIL_INVITE_FOOTER = "This invitation expires in 7 days.";
 
-	public static final String EMAIL_SIGNATURE = "— ProjectY";
-
 	/** How long the (fixed) profile list of a portal may be cached. */
 	public static final Duration PROFILES_CACHE_TTL = Duration.ofMinutes(10);
 

@@ -15,7 +15,6 @@ import org.slf4j.LoggerFactory;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.event.TransactionalEventListener;
-import org.springframework.web.util.HtmlUtils;
 
 /**
  * Runs only after the transaction that created the link commits, so a rolled-back signup never sends an
@@ -50,29 +49,11 @@ public class AccountEmailServiceImpl implements AccountEmailService {
 				+ URLEncoder.encode(event.token(), StandardCharsets.UTF_8);
 		try {
 			this.mailService.send(new EmailMessageDTO(event.email(), content.subject(),
-					text(event.fullName(), content, link), html(event.fullName(), content, link)));
+					"Hi " + event.fullName() + ", " + content.intro() + " " + content.footer(), content.action(), link));
 		}
 		catch (RuntimeException ex) {
 			logger.warn("Could not send {} email to {}", event.purpose(), event.email(), ex);
 		}
-	}
-
-	private static String text(String name, Content content, String link) {
-		return "Hi " + name + ",\n\n" + content.intro() + "\n\n" + content.action() + ": " + link + "\n\n"
-				+ content.footer() + "\n\n" + AccountConstants.EMAIL_SIGNATURE + "\n";
-	}
-
-	private static String html(String name, Content content, String link) {
-		String safeLink = HtmlUtils.htmlEscape(link);
-		return """
-				<p>Hi %s,</p>
-				<p>%s</p>
-				<p><a href="%s" style="display:inline-block;padding:10px 18px;background:#2563eb;color:#fff;\
-				border-radius:6px;text-decoration:none">%s</a></p>
-				<p style="color:#666;font-size:13px">%s<br>Or paste this link into your browser: %s</p>
-				<p>%s</p>
-				""".formatted(HtmlUtils.htmlEscape(name), content.intro(), safeLink, content.action(),
-				content.footer(), safeLink, AccountConstants.EMAIL_SIGNATURE);
 	}
 
 	private record Content(String subject, String page, String intro, String action, String footer) {

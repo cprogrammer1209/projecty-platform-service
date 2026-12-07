@@ -14,9 +14,6 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate
-  mail:
-    host: localhost
-    port: 1025
   data:
     redis:
       host: localhost
@@ -53,8 +50,10 @@ projecty:
   refresh-cookie:
     secure: false # true outside local development (requires HTTPS)
     same-site: Strict # None only when the Angular app is on another site than the API (needs secure: true)
-  mail:
-    from: "ProjectY <no-reply@projecty.local>"
+  # Email goes through the Notification service (docker compose --profile apps, or run it from its folder).
+  notification:
+    base-url: http://localhost:8084
+    service-key: dev-service-key
   token:
     issuer: http://localhost:8081
     audience: projecty-api
